@@ -2,7 +2,7 @@
 //  Macro_CounterApp.swift
 //  Macro Counter
 //
-//  Created by Sushant Potu on 9/15/25.
+//  Created by Sushant Potu on 8/24/25.
 //
 
 import SwiftUI

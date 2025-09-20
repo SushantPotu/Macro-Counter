@@ -1,3 +1,11 @@
+//
+//  TotalsView.swift
+//  Macro Counter
+//
+//  Created by Sushant Potu on 8/24/25.
+//
+
+
 import SwiftUI
 
 struct TotalsView: View {
@@ -13,12 +21,12 @@ struct TotalsView: View {
         "Cholesterol": 300,
         "Sodium": 2300,
         "Dietary Fiber": 28,
-        "Sugars": 50,          // Added sugars guideline
-        "Vitamin D": 20,       // mcg (800 IU)
+        "Sugars": 50,          
+        "Vitamin D": 20,    // mcg (800 IU)
         "Calcium": 1300,
         "Iron": 18,
         "Potassium": 4700,
-        "Vitamin A": 900,      // mcg RAE
+        "Vitamin A": 900,   // mcg RAE
         "Vitamin C": 90
     ]
     
@@ -72,13 +80,13 @@ struct TotalsView: View {
         .ignoresSafeArea(edges: .bottom)
     }
     
-    /// Simple color feedback: green if under 80%, orange if 80-100%, red if over
+    // Simple color feedback based on percentage of daily value
     private func colorForProgress(value: Double, goal: Double) -> Color {
         let ratio = value / goal
-        if ratio < 0.8 {
-            return .green
-        } else if ratio <= 1.0 {
+        if (ratio <= 0.8 && ratio >= 0.6) || ratio >= 1.25 {
             return .orange
+        } else if ratio > 0.8 && ratio < 1.25 {
+            return .green
         } else {
             return .red
         }

@@ -13,7 +13,7 @@ struct TrackerView: View {
     @State private var recipes: [Recipe] = []
     @State private var selectedRecipe: Recipe? = nil
     @State private var nutrients: Nutrients = Nutrients(data: [])
-    @State private var isLoading = false // State to control the loading screen
+    @State private var isLoading = false
     
     var body: some View {
         NavigationView {
@@ -28,7 +28,7 @@ struct TrackerView: View {
                     .pickerStyle(MenuPickerStyle())
                     .padding()
                     
-                    // Full nutrient breakdown
+                    // Full nutrient list breakdown
                     List {
                         Section(header: Text("Nutrients")) {
                             ForEach(nutrients.data, id: \.name) { nutrient in
@@ -67,7 +67,6 @@ struct TrackerView: View {
             .navigationTitle("Macro Tracker")
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
-                // Only call this if recipes haven't been loaded yet
                 if recipes.isEmpty {
                     loadInitialData()
                 }
@@ -80,19 +79,13 @@ struct TrackerView: View {
         }
     }
     
-    // UPDATED FUNCTION
+    // Start the initial loading process
     private func loadInitialData() {
-        isLoading = true // Start the initial loading process
+        isLoading = true
         NetworkManager.shared.fetchAllRecipes { fetched in
             DispatchQueue.main.async {
                 self.recipes = fetched.sorted(by: { $0.name < $1.name })
-                
-                // --- KEY CHANGE ---
-                // Stop the main loading indicator now that the picker is ready.
                 self.isLoading = false
-                
-                // Set the selected recipe. This will automatically trigger
-                // the .onChange modifier, which calls loadNutrients().
                 if let first = recipes.first {
                     self.selectedRecipe = first
                 }
@@ -101,11 +94,11 @@ struct TrackerView: View {
     }
     
     private func loadNutrients(for recipeID: Int) {
-        isLoading = true // Show loading screen when fetching new nutrients
+        isLoading = true
         NetworkManager.shared.fetchRecipe(recipeID: recipeID) { fetchedNutrients in
             DispatchQueue.main.async {
                 self.nutrients = fetchedNutrients
-                isLoading = false // Stop loading once nutrients are fetched
+                isLoading = false
             }
         }
     }

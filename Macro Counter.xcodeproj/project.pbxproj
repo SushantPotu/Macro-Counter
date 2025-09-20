@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C1A3518E2E7F093A00E57012 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = C1A3518D2E7F093A00E57012 /* SwiftSoup */; };
+		C1A351902E7F093D00E57012 /* Atomics in Frameworks */ = {isa = PBXBuildFile; productRef = C1A3518F2E7F093D00E57012 /* Atomics */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C1376D4D2E77C7A60043263A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +57,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C1A3518E2E7F093A00E57012 /* SwiftSoup in Frameworks */,
+				C1A351902E7F093D00E57012 /* Atomics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +85,7 @@
 				C1376D3E2E77C7A50043263A /* Macro Counter */,
 				C1376D4F2E77C7A60043263A /* Macro CounterTests */,
 				C1376D592E77C7A60043263A /* Macro CounterUITests */,
+				C1A3518C2E7F093A00E57012 /* Frameworks */,
 				C1376D3D2E77C7A50043263A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -90,6 +98,13 @@
 				C1376D562E77C7A60043263A /* Macro CounterUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C1A3518C2E7F093A00E57012 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -112,6 +127,8 @@
 			);
 			name = "Macro Counter";
 			packageProductDependencies = (
+				C1A3518D2E7F093A00E57012 /* SwiftSoup */,
+				C1A3518F2E7F093D00E57012 /* Atomics */,
 			);
 			productName = "Macro Counter";
 			productReference = C1376D3C2E77C7A50043263A /* Macro Counter.app */;
@@ -195,6 +212,10 @@
 			);
 			mainGroup = C1376D332E77C7A50043263A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C17300742E7F069F0059D4E4 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
+				C17300752E7F06E00059D4E4 /* XCRemoteSwiftPackageReference "swift-atomics" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C1376D3D2E77C7A50043263A /* Products */;
 			projectDirPath = "";
@@ -558,6 +579,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C17300742E7F069F0059D4E4 /* XCRemoteSwiftPackageReference "SwiftSoup" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scinfu/SwiftSoup";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.1;
+			};
+		};
+		C17300752E7F06E00059D4E4 /* XCRemoteSwiftPackageReference "swift-atomics" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-atomics.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C1A3518D2E7F093A00E57012 /* SwiftSoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C17300742E7F069F0059D4E4 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
+			productName = SwiftSoup;
+		};
+		C1A3518F2E7F093D00E57012 /* Atomics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C17300752E7F06E00059D4E4 /* XCRemoteSwiftPackageReference "swift-atomics" */;
+			productName = Atomics;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C1376D342E77C7A50043263A /* Project object */;
 }

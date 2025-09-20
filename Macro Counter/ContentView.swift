@@ -2,23 +2,25 @@
 //  ContentView.swift
 //  Macro Counter
 //
-//  Created by Sushant Potu on 9/15/25.
+//  Created by Sushant Potu on 8/24/25.
 //
 
 import SwiftUI
 
 struct ContentView: View {
+    @State private var totals: [String: Double] = [:]
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            TrackerView(totals: $totals)
+                .tabItem {
+                    Label("Tracker", systemImage: "fork.knife")
+                }
+            
+            TotalsView(totals: totals)
+                .tabItem {
+                    Label("Totals", systemImage: "chart.pie.fill")
+                }
         }
-        .padding()
     }
-}
-
-#Preview {
-    ContentView()
 }

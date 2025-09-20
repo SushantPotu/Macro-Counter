@@ -1,18 +1,26 @@
+//
+//  Nutrient.swift
+//  Macro Counter
+//
+//  Created by Sushant Potu on 8/24/25.
+//
+
+
 import Foundation
 
-// Struct for a single nutrient
+// Struct for individual nutrient
 struct Nutrient {
     let name: String
     let amount: Double
     let unit: String
     
-    // Format amount to 2 decimal places
+    // Format amount to 2 decimal places for precision
     var formattedAmount: String {
         String(format: "%.2f", amount)
     }
 }
 
-// Struct to hold all nutrients, with dictionary for quick lookup
+// Struct to hold all nutrients with dict for quick lookup
 struct Nutrients {
     let data: [Nutrient]
     let dict: [String: Nutrient]
@@ -35,7 +43,7 @@ struct Nutrients {
     }
 }
 
-// Helper: extract first number and unit from strings like "9 g 14%" or "270 mg 11%"
+// Helper to extract first number and unit from strings like 9g from "9 g 14%" or 270mg from "270 mg 11%"
 func parseAmountUnit(from text: String) -> (Double, String) {
     let parts = text.split(separator: " ")
     for i in 0..<parts.count {
